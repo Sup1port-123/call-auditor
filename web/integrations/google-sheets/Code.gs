@@ -19,10 +19,9 @@ var OTIS_URL = 'https://call-auditor-otis4.vercel.app/api/ingest/sheet';
 //   durationUnit: unit of the call-duration column ('seconds' or 'minutes')
 var SHEETS = [
   { spreadsheetId: '17fMDdhecRdmaXs5abZD3yFx2m3tQ7pneLIrWKdIbLxo', tab: 'ai_karta_logs', source: 'karta', durationUnit: 'seconds' },
-  // Convozen is audited from the call RECORDING (never from the chat text). Its recording
-  // links stop working about 15 minutes after the call, so this tab is synced every 5
-  // minutes (syncFast) and only calls that ended in the last maxAgeMin minutes are sent.
-  { spreadsheetId: '1ysTOFI3kqNTSQ2_cE6zTOhM5US4bmIUh03UpkqnDnUQ', tab: 'ai_convozen_logs', source: 'convozen', durationUnit: 'seconds', fast: true, recordingOnly: true, maxAgeMin: 12, scanRows: 800 },
+  // Convozen is audited from the chat transcript in the sheet (chatHistory column), synced with the normal
+  // 30-minute run. (To go back to recording-only audits, set fast: true, recordingOnly: true, maxAgeMin: 12.)
+  { spreadsheetId: '1ysTOFI3kqNTSQ2_cE6zTOhM5US4bmIUh03UpkqnDnUQ', tab: 'ai_convozen_logs', source: 'convozen', durationUnit: 'seconds', scanRows: 800 },
 ];
 
 var MIN_SECONDS = 60;       // calls shorter than this are not audited
