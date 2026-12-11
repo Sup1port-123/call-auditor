@@ -43,11 +43,15 @@ var AGENT_MAP = {
   'Arjun_Groscore': 'Gro Score',
   'CCdrop_GP': 'CC Drop GP',
   'Bajaj_EMI': 'Bajaj EMI',
+  'Loan_Sales(Dynamic)': 'Loan GP',   // Karta: Loan campaign
 };
 
-// Campaigns that are never audited (Gro Score runs on Convozen and is skipped).
+// Campaigns that are never audited. Gro Score and Loan are now audited, on either sheet, so
+// nothing is excluded. Add a test-campaign name or agent id here to skip it again.
+var EXCLUDED_NAMES = [];   // e.g. ['AA Tara TEST Claude V6 - CALL THIS ONE']
+var EXCLUDED_IDS = [];     // e.g. ['6867W2']
 function isExcluded_(agentName, agentId) {
-  return /gro ?score/i.test(agentName) || /GP02/i.test(agentId);
+  return EXCLUDED_NAMES.indexOf(agentName) !== -1 || EXCLUDED_IDS.indexOf(agentId) !== -1;
 }
 // Agent id -> Otis agent, for both sheets. The id is checked first; the agent name
 // (AGENT_MAP above) is the fallback for an id that is not listed. Add one line
@@ -57,7 +61,7 @@ var AGENT_ID_MAP = {
   '6863W3': 'Inbound Support',                  // Karta: Inbound Support - Tara Live
   '6975IO': 'Bajaj EMI',                        // Karta: Bajaj_EMI
   'agent_GP01_0000049042': 'Inbound Support',   // Convozen: Tara inbound
-  'agent_GP02_0000059413': 'Gro Score',         // Convozen: Gro Score (skipped)
+  'agent_GP02_0000059413': 'Gro Score',         // Convozen: Gro Score (now audited)
 };
 
 // Secrets are stored in Script Properties (Project Settings), not in this file:
